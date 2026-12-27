@@ -631,6 +631,210 @@ body.rest-on .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ================================================================
+   v4 — redesign layer. Sits on top of the rules above.
+   Motion: strong ease-out, everyday moves under 300 ms, nothing grows
+   from zero. Hierarchy: size and space first, boxes last.
+   ================================================================ */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --panel:#121214;
+  --radius:20px;
+}
+
+/* every button answers the moment it's touched */
+button{transition:transform .14s var(--ease-out),background-color .14s var(--ease-out),border-color .14s var(--ease-out),color .14s var(--ease-out),opacity .14s var(--ease-out)}
+button:active{transform:scale(.97)}
+.tab:active,.step-row button:active,.cal-day:active,.set-i:active{transform:scale(.93)}
+.set-main:active,.ex-row:active,.journey-cta:active,.pr-row:active{transform:scale(.99)}
+.btn{height:56px;border-radius:16px;transition:transform .14s var(--ease-out),background-color .14s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn.primary{box-shadow:none}
+.btn.primary:active{background:#b9e600}
+.btn.sm{height:44px}
+.view.active{animation:viewIn .18s var(--ease-out)}
+
+/* ---- type: sentence-case labels, one size for section heads ---- */
+.hero{padding-top:22px}
+.hero .date{font:500 13px Inter;letter-spacing:0;text-transform:none;color:var(--muted)}
+.eyebrow{font:700 15px Inter;letter-spacing:-.005em;text-transform:none;color:var(--bone);margin:34px 2px 12px;gap:8px}
+.eyebrow::before{display:none}
+.eyebrow .mini{font:500 13px Inter;letter-spacing:0;text-transform:none;color:var(--muted)}
+.slab{font:600 12px/15px Inter;letter-spacing:0;text-transform:none;color:var(--muted);margin:0 2px 8px}
+.slab-row{height:15px}
+.stat-lab,.trio .stat-lab,.quad .stat-lab,.sum-grid .stat-lab{font:500 12px Inter;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:6px}
+.list-date{font:500 13px Inter;letter-spacing:0;text-transform:none;color:var(--muted);width:60px}
+.cal-dow span{font:600 11px Inter;letter-spacing:0;color:var(--muted)}
+.rest-lab{font:600 12px Inter;letter-spacing:0;text-transform:none;color:var(--muted)}
+.tpl-name{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;font-size:18px;line-height:1.12;letter-spacing:.005em;text-transform:uppercase}
+.hint{font:500 13px/1.5 Inter}
+.stat-num,.set-v,.num,.pr-top,.list-val,.rest-time,.week b,.live-nums b,.ex-row-meta{font-variant-numeric:tabular-nums}
+
+/* ---- surfaces: one flat panel, used sparingly ---- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+/* numbers in a row need no boxes: a hairline between them is enough */
+.trio,.stat-grid{gap:0;margin:16px 0 6px}
+.trio > .card,.stat-grid > .card{background:none;border:0;border-radius:0;padding:2px 0 2px 16px;border-left:1px solid var(--line)}
+.trio > .card:first-child,.stat-grid > .card:first-child{padding-left:2px;border-left:0}
+.trio .stat-num{font-size:25px}
+.stat-grid .stat-num{font-size:32px}
+.trio.zero{display:none}
+
+/* ---- Today ---- */
+.next-card{margin-top:26px;padding:22px 20px 20px;border-color:var(--line-hard)}
+.next-kicker{font:600 12px Inter;color:var(--muted);margin-bottom:10px}
+.next-name{font-family:"Archivo Black",Inter,sans-serif;font-size:27px;line-height:1.02;text-transform:uppercase;letter-spacing:-.005em;margin-bottom:8px;overflow-wrap:anywhere}
+.week{padding:2px 2px 4px}
+.pips{display:flex;gap:6px;margin-bottom:12px}
+.pips i{flex:1;height:6px;border-radius:3px;background:rgba(242,239,230,.11)}
+.pips i.on{background:var(--lime)}
+.week-main{font:500 15px Inter;color:var(--muted)}
+.week-main b{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;font-size:22px;color:var(--bone);margin-right:3px}
+.week-sub{font:500 13px Inter;color:var(--muted);margin-top:8px}
+.week-sub b{color:var(--bone);font-weight:700}
+.week-sub b.lime,.week .lime{color:var(--lime)}
+.week-sub .dot{margin:0 8px;color:var(--dim)}
+.journey-cta,.card.journey-cta{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:18px 2px;margin-top:22px}
+.journey-cta .chev{color:var(--muted)}
+.last-row{padding:18px 2px 0}
+.last-row .slab{margin-left:0}
+.empty-session{padding:14px 2px 6px}
+
+/* date stepper: quiet, no boxes */
+.daterow{grid-template-columns:44px 1fr 44px;gap:4px;margin:0 -6px}
+.nav-arrow{border:0;background:none;height:48px;color:var(--muted)}
+.daterow .field{border:0;background:none;text-align:center;font:600 15px Inter;height:48px;color:var(--bone);padding:0 8px}
+
+/* live session header: the three numbers that matter while training */
+.hero.live{padding-top:18px}
+.live-nums{display:flex;gap:0;margin:14px 0 4px}
+.live-nums > div{flex:1;padding-left:16px;border-left:1px solid var(--line)}
+.live-nums > div:first-child{padding-left:2px;border-left:0}
+.live-nums b{display:block;font-family:"Archivo Black",Inter,sans-serif;font-weight:400;font-size:clamp(26px,8.2vw,36px);line-height:1}
+.live-nums span{display:block;font:500 12px Inter;color:var(--muted);margin-top:7px}
+
+/* ---- exercises: one open, the rest folded to a line ---- */
+.ex-row{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:12px 2px;border-top:1px solid var(--line);text-align:left}
+.ex-card + .ex-row,.daterow + .ex-row,.summary-card + .ex-row{margin-top:10px}
+.ex-row-name{flex:1;min-width:0;font:700 16px/1.3 Inter;color:var(--bone)}
+.ex-row.has .ex-row-name{color:var(--muted)}
+.ex-row-meta{flex:none;font:500 13px Inter;color:var(--muted);text-align:right}
+.ex-row.has .ex-row-meta{color:var(--bone)}
+.ex-row .chev{color:var(--dim);font-size:18px}
+.ex-card.open{margin:10px 0 12px;padding:20px 18px 18px;border-color:var(--line-hard)}
+.ex-name{font:800 19px/1.25 Inter;letter-spacing:-.01em}
+.ex-head .ex-del{color:var(--dim);margin:-10px -10px 0 0}
+.sets{margin-top:10px}
+.set-row{min-height:50px}
+.set-v{font:800 19px Inter;letter-spacing:-.01em}
+.set-v .u{font:600 13px Inter;color:var(--muted);letter-spacing:0}
+.set-v .x{font-weight:500;color:var(--dim);padding:0 4px}
+.set-row.warmup .set-v{color:var(--muted)}
+.set-row.new{animation:setIn .24s var(--ease-out)}
+.set-row.new .set-v{animation:setInk .7s ease-out}
+@keyframes setIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes setInk{from{color:var(--lime)}}
+.rec-tag{flex:none;font:700 11px Inter;color:var(--lime);margin-left:2px;white-space:nowrap}
+.set-row.rec .set-i{border-color:var(--lime);color:var(--lime-ink);background:var(--lime)}
+.set-row.landed .set-i{animation:landed .32s var(--ease-out)}
+@keyframes landed{from{transform:scale(1.7)}}
+.tab{transition:color .3s ease,transform .14s var(--ease-out)}
+
+/* steppers: the number is the biggest thing in the card */
+.step-row{height:60px;border-radius:16px;grid-template-columns:52px 1fr 52px}
+.step-row.sm{height:50px}
+.num{font:800 25px Inter;letter-spacing:-.02em}
+.step-row.sm .num{font-size:21px}
+.step-row button{font-size:26px;color:var(--bone)}
+.num.tick-up{animation:tickUp .13s var(--ease-out)}
+.num.tick-dn{animation:tickDn .13s var(--ease-out)}
+@keyframes tickUp{from{transform:translateY(6px);opacity:.45}}
+@keyframes tickDn{from{transform:translateY(-6px);opacity:.45}}
+.log-grid{margin-top:16px}
+.btn-row{grid-template-columns:1fr 1.5fr;margin-top:12px}
+.btn-row .btn{height:58px}
+@media (max-width:420px){
+  .ex-card.open{padding:18px 14px 14px}
+  .num{font-size:22px}
+  .log-grid .step-row{grid-template-columns:44px 1fr 44px}
+}
+
+/* ---- summary, lists ---- */
+.summary-card{border-color:rgba(205,255,0,.35)}
+.sum-grid .stat-num{font-size:26px}
+.pr-top{font:800 16px Inter}
+.pr-ex{font:700 15px/1.3 Inter}
+.list-val{font:700 16px Inter}
+
+/* ---- empty screens ---- */
+.empty{padding:26px 2px 8px}
+.empty-art{display:block;width:100%;max-width:340px;height:auto;margin:0 0 22px}
+.empty-title{font-family:"Archivo Black",Inter,sans-serif;font-size:22px;line-height:1.1;text-transform:uppercase;margin-bottom:10px}
+.empty .hint{max-width:34ch}
+
+/* ---- sheets: rise on the drawer curve, leave the same way, draggable ---- */
+.sheet{animation:sheetIn .28s var(--ease-drawer);padding-top:0;will-change:transform;overscroll-behavior:contain}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+.sheet-backdrop{animation:fadeIn .2s ease}
+.grab-zone{height:34px;margin:0 -18px 2px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.sheet .grabber{margin:0;width:40px;height:5px;border-radius:3px;background:rgba(242,239,230,.28)}
+#sheet-out .sheet{z-index:59}#sheet-out .sheet-backdrop{z-index:58}
+
+/* ---- the plate ---- */
+.plate-moment{position:fixed;inset:0;z-index:90;pointer-events:none}
+.plate-dim{position:absolute;inset:0;background:rgba(5,5,6,.62);opacity:0}
+.plate-pos{position:absolute;left:50%;top:40%;width:260px;height:260px;margin:-130px 0 0 -130px;will-change:transform}
+.plate-fall,.plate-tilt{width:260px;height:260px;will-change:transform}
+.plate-tilt svg{display:block;width:260px;height:260px}
+.chalk{position:absolute;left:0;top:248px;width:260px;height:0}
+.chalk i{position:absolute;top:0;border-radius:50%;background:#f2efe6;opacity:0;will-change:transform,opacity}
+
+@media (prefers-reduced-motion:reduce){
+  button,.btn,.tab{transition:none}
+  button:active,.btn:active{transform:none}
+  .view.active,.sheet,.sheet-backdrop,.set-row.new,.set-row.new .set-v,.num.tick-up,.num.tick-dn,.set-row.landed .set-i{animation:none}
+}
+
+/* toasts drop in under the top bar, so they never sit on the Log set button */
+.toast,body.rest-on .toast{bottom:auto;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-10px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+.toast.show{transform:translate(-50%,0)}
+.summary-card{margin-top:24px!important}
+/* finish card: rows always fill, whether there are 3, 4 or 5 numbers */
+.sum-grid{grid-template-columns:repeat(6,1fr);gap:16px 10px}
+.sum-grid > div{grid-column:span 3;min-width:0}
+.sum-grid:has(> :nth-child(5)) > div:nth-child(n+3){grid-column:span 2}
+.sum-grid:not(:has(> :nth-child(4))) > div:first-child{grid-column:1/-1}
+/* round 2 */
+.cal-box{margin-top:2px}
+.cal-dow,.cal-grid{gap:3px}
+.cal-day{border-radius:12px;min-height:44px}
+.restbar{background:#14150e;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(205,255,0,.3);box-shadow:0 10px 24px -14px #000;animation:rise .2s var(--ease-out)}
+@media (max-width:380px){.rest-chips .rest-lab{display:none}.rest-chips{padding-left:8px;gap:5px}}
+.stat-grid.zero{display:none}
+.topbar{background:rgba(10,10,11,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+.tabbar{background:#0b0b0c;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.oled .tabbar{background:#000}
+.eyebrow.zero{display:none}
+.ms{margin:18px 0 6px;display:grid;gap:16px}
+.ms-top{display:flex;justify-content:space-between;align-items:baseline;font:600 13px Inter;color:var(--bone)}
+.ms-next{font-weight:500;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ms-track{height:4px;border-radius:2px;background:rgba(242,239,230,.1);margin-top:8px;overflow:hidden}
+.ms-track i{display:block;height:100%;background:var(--lime);border-radius:2px}
+.ms-marks{display:flex;margin-top:5px}
+.ms-marks b{font:600 11px Inter;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+.ms-marks b.on{color:var(--lime)}
+/* the plate has an edge: a darker disc sits 14px behind the face, so the tilt shows thickness */
+.plate-tilt{position:relative;transform-style:preserve-3d}
+.plate-tilt::before{content:"";position:absolute;inset:1px;border-radius:50%;background:#7f9e00;transform:translateZ(-14px)}
+.plate-tilt svg{position:relative;transform:translateZ(0)}
+/* Fixed-width digits wherever a number can change, so it never shifts its neighbours.
+   Marked important because a later "font:" shorthand would silently switch it off again. */
+.stat-num,.set-v,.set-v *,.num,input[type=number],input[type=date],.set-i,.pr-top,.list-val,.rest-time,.week b,.week,.live-nums b,
+.ex-row-meta,.ms-next,.ms-marks b,.cal-day,.rest-chips .chip,.last-row,.plate-total,.set-row.editing input{font-variant-numeric:tabular-nums!important}
+.step-row button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
 </style>
 </head>
 <body>
@@ -705,6 +909,7 @@ body.rest-on .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 
 <!-- sheet + toast + hidden import input -->
 <div id="sheet-root"></div>
+<div id="sheet-out" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="import-file" accept="application/json,.json" hidden>
 
@@ -742,7 +947,7 @@ body.rest-on .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
    calls save() then re-renders the current view. No framework.
    ================================================================ */
 
-const APP_VERSION = '3.2.2';
+const APP_VERSION = '4.0.1';
 const LS_KEY   = 'praze.v1';     // legacy localStorage blob (migrated on first run)
 const DB_NAME  = 'praze';
 const DB_STORE = 'kv';
@@ -872,6 +1077,28 @@ function lifetimeTotals(st) {
     if (any) workouts++;
   }
   return { workouts, sets, kg, tonnes: kg / 1000 };
+}
+/* One line per kind of milestone: how far along, and what the next mark is.
+   Each gap between marks gets the same width so early progress is visible. */
+function milestoneTrack(t, tot) {
+  const defs = MILESTONES.filter(d => d.t === t);
+  const val = t === 'workouts' ? tot.workouts : t === 'sets' ? tot.sets : tot.tonnes;
+  let pos = 0, prev = 0;
+  for (let i = 0; i < defs.length; i++) {
+    if (val >= defs[i].n) { pos = i + 1; prev = defs[i].n; continue; }
+    pos = i + (val - prev) / (defs[i].n - prev); break;
+  }
+  const next = defs.find(d => val < d.n);
+  const left = next ? next.n - val : 0;
+  const leftTxt = t === 'tonnes' ? trimNum(Math.round(left * 10) / 10) : fmtInt(Math.ceil(left));
+  const name = t[0].toUpperCase() + t.slice(1);
+  const note = next ? leftTxt + ' to go' : 'All reached';
+  const said = next ? leftTxt + ' to go to ' + next.lab : 'all reached';
+  return `<div class="ms-row" role="img" aria-label="${name}: ${said}">
+      <div class="ms-top"><span>${name}</span><span class="ms-next">${note}</span></div>
+      <div class="ms-track"><i style="width:${(pos / defs.length * 100).toFixed(1)}%"></i></div>
+      <div class="ms-marks">${defs.map(d => `<b class="${val >= d.n ? 'on' : ''}" style="width:${(100 / defs.length).toFixed(3)}%">${d.b}</b>`).join('')}</div>
+    </div>`;
 }
 const milestoneHit = (def, tot) =>
   (def.t === 'workouts' ? tot.workouts : def.t === 'sets' ? tot.sets : tot.tonnes) >= def.n;
@@ -1297,6 +1524,18 @@ function maxWeightEver(name) {
   const key = name.toLowerCase().trim();
   let m = 0;
   for (const w of state.workouts) {
+    const ex = w.exercises.find(e => e.name.toLowerCase().trim() === key);
+    if (ex) for (const s of ex.sets) if (!isWarmup(s) && s.w > m) m = s.w;
+  }
+  return m;
+}
+
+/* The same, counting only workouts before a given day. 0 = a lift that's new to you. */
+function maxWeightBefore(name, date) {
+  const key = name.toLowerCase().trim();
+  let m = 0;
+  for (const w of state.workouts) {
+    if (w.date >= date) continue;
     const ex = w.exercises.find(e => e.name.toLowerCase().trim() === key);
     if (ex) for (const s of ex.sets) if (!isWarmup(s) && s.w > m) m = s.w;
   }
@@ -1770,7 +2009,19 @@ function suggestedRest(name) {
 }
 
 const restEl = () => $('#restbar');
-function showRestBar() { restEl().hidden = false; document.body.classList.add('rest-on'); }
+function showRestBar() {
+  restEl().hidden = false; document.body.classList.add('rest-on');
+  requestAnimationFrame(keepLogClear);
+}
+/* The rest bar floats over the page. If it would sit on top of the Log button,
+   nudge the page up so the next tap is never hidden. */
+function keepLogClear() {
+  const btn = document.querySelector('.ex-card.open [data-action="log-set"]');
+  const bar = restEl();
+  if (!btn || !bar || bar.hidden) return;
+  const over = btn.getBoundingClientRect().bottom + 12 - bar.getBoundingClientRect().top;
+  if (over > 0) scrollBy({ top: over, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+}
 function hideRest() {
   clearInterval(rest.timer);
   rest.state = 'hidden';
@@ -2023,7 +2274,7 @@ function animateCount(el, fmt, dur = 950) {
 /* Runs after renderToday() has put the celebrate-mode summary in the DOM. */
 function runCelebration(w) {
   if (reducedMotion.matches) return;   // the static summary IS the fallback
-  confettiBurst();
+  /* v4: no confetti. The numbers counting up are the celebration. */
   const tot = sessionTotals(w);
   const prCount = sessionPRs(w).length;
   const durMs = w.startedAt && w.endedAt && w.endedAt > w.startedAt ? w.endedAt - w.startedAt : 0;
@@ -2051,27 +2302,26 @@ function renderToday() {
   const wkEnd = new Date(wk.start);
   wkEnd.setDate(wkEnd.getDate() + 6);
 
-  let html = `
-    <div class="hero">
-      <div class="date">${greet} · ${fmtLong(todayStr())}</div>
-      <h1 class="display">Built<br>Not <span class="lime">Born</span></h1>
-    </div>
-
+  /* While a session is running, Today is about that session and nothing
+     else: three live numbers on top, the week block moves to the bottom. */
+  const liveNow = !!(w && w.exercises.length && !w.endedAt);
+  const doneNow = !!(w && hasLoggedSets(w) && w.endedAt);   // finished: the summary is the focus
+  const tot0 = liveNow ? sessionTotals(w) : null;
+  const pips = Array.from({ length: Math.max(1, goal) }, (_, i) => `<i class="${i < wk.sessions ? 'on' : ''}"></i>`).join('');
+  const weekBits = [];
+  if (streak > 0) weekBits.push(`<b>${streak}</b> wk streak`);
+  if (prsWk > 0) weekBits.push(`<b class="lime">${prsWk}</b> new ${word(prsWk, 'PR')}`);
+  if (wk.volume > 0) weekBits.push(`<b>${fmtInt(toDisp(wk.volume))}</b> ${unit()}`);
+  const weekHtml = `
     <div class="eyebrow">This week <span class="spacer"></span>
       <span class="mini">${fmtShort(dayToStr(wk.start))} – ${fmtShort(dayToStr(wkEnd))}</span>
     </div>
-    <div class="trio quad" style="margin-bottom:8px">
-      <div class="card"><div class="stat-num">${wk.sessions}</div><div class="stat-lab">${word(wk.sessions, 'Session')}</div></div>
-      <div class="card"><div class="stat-num">${streak}</div><div class="stat-lab">Wk streak</div></div>
-      <div class="card"><div class="stat-num"${prsWk > 0 ? ' style="color:var(--lime)"' : ''}>${prsWk}</div><div class="stat-lab">New ${word(prsWk, 'PR')}</div></div>
-      <div class="card"><div class="stat-num">${fmtInt(toDisp(wk.volume))}</div><div class="stat-lab">${unit()} volume</div></div>
+    <div class="week">
+      <div class="pips" role="img" aria-label="${wk.sessions} of ${plural(goal, 'session')} this week">${pips}</div>
+      <div class="week-main"><b>${wk.sessions}</b> of ${plural(goal, 'session')}${wk.sessions >= goal ? ' <span class="lime">· goal hit</span>' : ''}</div>
+      ${weekBits.length ? `<div class="week-sub">${weekBits.join('<span class="dot">·</span>')}</div>` : ''}
     </div>
-    <div class="card">
-      <div class="slab">Weekly goal</div>
-      <span class="bar"><i style="width:${Math.min(100, wk.sessions / goal * 100).toFixed(1)}%"></i></span>
-      <div class="bar-cap">${wk.sessions} of ${plural(goal, 'session')}${wk.sessions >= goal ? ' · <span class="lime">goal hit</span>' : ''}</div>
-    </div>
-    <button class="card journey-cta" data-action="open-journey" aria-label="Open your journey">
+    <button class="journey-cta" data-action="open-journey" aria-label="Open your journey">
       <div style="flex:1;min-width:0">
         <div class="tpl-name">Your <span style="color:var(--lime)">journey</span></div>
         <div class="hint" style="margin-top:3px">${firstDay ? 'The story since ' + fmtShort(firstDay) : 'Your story starts with the first set'}</div>
@@ -2079,35 +2329,46 @@ function renderToday() {
       <span class="chev" aria-hidden="true">&rsaquo;</span>
     </button>`;
 
+  let html = liveNow ? `
+    <div class="hero live">
+      <div class="date">${fmtLong(date)}${isToday ? ' · in session' : ''}</div>
+      <div class="live-nums">
+        <div><b>${tot0.sets}</b><span>${word(tot0.sets, 'set')}</span></div>
+        <div><b>${fmtInt(toDisp(tot0.volume))}</b><span>${unit()} volume</span></div>
+        ${w.startedAt && isToday ? `<div><b id="live-clock" data-t0="${w.startedAt}">${clock(Date.now() - w.startedAt)}</b><span>elapsed</span></div>` : ''}
+      </div>
+    </div>` : `
+    <div class="hero">
+      <div class="date">${greet} · ${fmtLong(todayStr())}</div>
+      <h1 class="display">Built<br>Not <span class="lime">Born</span></h1>
+    </div>`;
+  if (doneNow) html += summaryCard(w, ui.celebrate === w.id);
+
   /* Momentum: suggested next template + last workout recap. */
   const lastW = [...state.workouts].filter(hasLoggedSets).sort((a, b) => a.date < b.date ? 1 : -1)[0];
   const sug = suggestedTemplate();
-  if (lastW || sug) {
-    html += `<div class="eyebrow">Up next</div>`;
-    if (sug) {
-      html += `<div class="card">
-        <div style="display:flex;align-items:center;gap:12px">
-          <div style="flex:1;min-width:0">
-            <div class="tpl-name">${esc(sug.name)}</div>
-            <div class="hint">${sug.lastUsed ? 'Last trained ' + fmtShort(sug.lastUsed) : 'Never trained yet'} · longest wait in your split</div>
-          </div>
-          <button class="btn primary sm" style="width:92px;flex:none" data-action="start-template" data-id="${sug.id}">Start</button>
-        </div>
-      </div>`;
-    }
-    if (lastW) {
-      const lt = sessionTotals(lastW);
-      html += `<div class="card">
-        <div class="slab">Last workout</div>
-        <div class="list-val">${fmtLong(lastW.date)}</div>
-        <div class="hint" style="margin-top:3px">${plural(lt.exercises, 'exercise')} · ${plural(lt.sets, 'set')} · ${fmtInt(toDisp(lt.volume))} ${unit()}${
-          lastW.startedAt && lastW.endedAt && lastW.endedAt > lastW.startedAt ? ' · ' + fmtDur(lastW.endedAt - lastW.startedAt) : ''}</div>
-      </div>`;
-    }
+  if (!liveNow && !doneNow && sug) {
+    const ns = sug.exercises;
+    html += `<div class="card next-card">
+      <div class="next-kicker">Up next${sug.lastUsed ? ' · last trained ' + fmtShort(sug.lastUsed) : ''}</div>
+      <div class="next-name">${esc(sug.name)}</div>
+      <div class="hint">${esc(ns.slice(0, 2).join(', '))}${ns.length > 2 ? ' and ' + (ns.length - 2) + ' more' : ''}</div>
+      <button class="btn primary" style="margin-top:18px" data-action="start-template" data-id="${sug.id}">Start workout</button>
+    </div>`;
+  }
+  if (!liveNow) html += weekHtml;
+  if (!liveNow && !doneNow && lastW) {
+    const lt = sessionTotals(lastW);
+    html += `<div class="last-row">
+      <div class="slab">Last workout</div>
+      <div class="list-val">${fmtLong(lastW.date)}</div>
+      <div class="hint" style="margin-top:3px">${plural(lt.exercises, 'exercise')} · ${plural(lt.sets, 'set')} · ${fmtInt(toDisp(lt.volume))} ${unit()}${
+        lastW.startedAt && lastW.endedAt && lastW.endedAt > lastW.startedAt ? ' · ' + fmtDur(lastW.endedAt - lastW.startedAt) : ''}</div>
+    </div>`;
   }
 
   html += `
-    <div class="eyebrow">Session</div>
+    ${liveNow ? '' : '<div class="eyebrow">Session</div>'}
     <div class="daterow">
       <button class="nav-arrow" data-action="date-shift" data-d="-1" aria-label="Previous day">${I.left}</button>
       <input type="date" class="field" id="session-date" value="${date}" max="2100-12-31" aria-label="Session date">
@@ -2116,14 +2377,13 @@ function renderToday() {
     ${isToday ? '' : '<button class="chip today-jump" data-action="date-today">Jump to today</button>'}`;
 
   const active = w && hasLoggedSets(w);
-  if (active && w.endedAt) html += summaryCard(w, ui.celebrate === w.id);
 
   if (!w || !w.exercises.length) {
     // Empty session: offer templates as one-tap starts.
-    html += `<div class="card ex-card">
-      <div class="hint">Nothing logged for ${isToday ? 'today' : 'this day'}.</div>
+    html += `<div class="empty-session">
+      <div class="hint">Nothing logged for ${isToday ? 'today' : 'this day'} yet.</div>
       ${state.templates.length ? `
-        <div class="slab" style="margin-top:14px">Start from a template</div>
+        <div class="slab" style="margin-top:16px">Start from a template</div>
         <div class="chips">${state.templates.map(t =>
           `<button class="chip" data-action="start-template" data-id="${t.id}">${esc(t.name)}</button>`).join('')}
         </div>` : ''}
@@ -2133,10 +2393,15 @@ function renderToday() {
        first card with sets, and only until the user has ever tagged one. */
     const neverTagged = !state.workouts.some(x => x.exercises.some(e => e.sets.some(s => s.t && s.t !== 'working')));
     let hinted = false;
+    /* one exercise is open for logging; the rest fold down to a single line.
+       A finished session stays folded until a row is tapped. */
+    const openId = w.exercises.some(x => x.id === ui.openEx) ? ui.openEx
+      : w.endedAt ? null
+      : (w.exercises.find(x => !x.sets.length) || w.exercises[w.exercises.length - 1]).id;
     html += w.exercises.map(ex => {
       const showHint = neverTagged && !hinted && ex.sets.length > 0;
       if (showHint) hinted = true;
-      return exerciseCard(ex, date, showHint);
+      return exerciseCard(ex, date, showHint, ex.id === openId);
     }).join('');
   }
 
@@ -2146,6 +2411,7 @@ function renderToday() {
   if (w && w.exercises.length)
     html += `<button class="linkish" data-action="save-as-template">Save this session as a template</button>`;
   html += `<button class="linkish" data-action="open-templates">Manage templates</button>`;
+  if (liveNow) html += weekHtml;
 
   $('#view-today').innerHTML = html;
   ui.justLogged = null;
@@ -2175,10 +2441,10 @@ function summaryCard(w, celebrate) {
   let cells = '';
   if (dur) cells += `<div><div class="stat-num cnt" data-k="dur">${dur}</div><div class="stat-lab">Duration</div></div>`;
   cells += `
+    <div><div class="stat-num cnt" data-k="vol">${fmtInt(toDisp(tot.volume))}</div><div class="stat-lab">${unit()} work volume</div></div>
     <div><div class="stat-num">${tot.exercises}</div><div class="stat-lab">${word(tot.exercises, 'Exercise')}</div></div>
     <div><div class="stat-num cnt" data-k="sets">${tot.sets}</div><div class="stat-lab">${word(tot.sets, 'Set')}</div></div>
-    <div><div class="stat-num cnt" data-k="vol">${fmtInt(toDisp(tot.volume))}</div><div class="stat-lab">${unit()} work volume</div></div>
-    <div><div class="stat-num cnt" data-k="prs">${prs.length}</div><div class="stat-lab">New ${word(prs.length, 'PR')}</div></div>`;
+    ${prs.length ? `<div><div class="stat-num cnt" data-k="prs">${prs.length}</div><div class="stat-lab">New ${word(prs.length, 'record')}</div></div>` : ''}`;
 
   const prHtml = prs.map(p => `
     <div class="pr-card">
@@ -2216,30 +2482,48 @@ function summaryCard(w, celebrate) {
   </div>`;
 }
 
-function exerciseCard(ex, date, typeHint) {
+function exerciseCard(ex, date, typeHint, open) {
   const prev = prevSessionSets(ex.name, date);
   const hint = prev
     ? 'Last time · ' + prev.sets.slice(0, 4).map(s => dispW(s.w) + '×' + s.r + setMark(s)).join(' · ') + (prev.sets.length > 4 ? ' …' : '')
     : '';
   const pre = lastSetAnywhere(ex.name, date);   // prefill inputs with the most recent set
+  if (open === false) {
+    const n = ex.sets.length;
+    const top = n ? ex.sets.reduce((m, s) => s.w > m.w ? s : m, ex.sets[0]) : null;
+    const meta = n ? plural(n, 'set') + ' · top ' + dispW(top.w) + ' × ' + top.r
+               : prev ? 'last ' + dispW(prev.sets[0].w) + ' × ' + prev.sets[0].r : '';
+    return `
+  <button class="ex-row${n ? ' has' : ''}" data-action="focus-ex" data-ex="${ex.id}" aria-label="Open ${esc(ex.name)}">
+    <span class="ex-row-name">${esc(ex.name)}</span>
+    <span class="ex-row-meta">${meta}</span>
+    <span class="chev" aria-hidden="true">&rsaquo;</span>
+  </button>`;
+  }
+  /* which row, if any, is this session's record on this lift */
+  const wHere = getWorkout(date);
+  const prHere = wHere ? sessionPRs(wHere).find(p => p.name === ex.name) : null;
+  const recI = prHere ? ex.sets.findIndex(s => !isWarmup(s) && s.w === prHere.w && s.r === prHere.r) : -1;
+  /* a record set a moment ago takes the marker; otherwise the session's standing record keeps it */
+  const recShow = ui.markRow && ui.markRow.indexOf(ex.id + ':') === 0 && !ui.markFirst ? -1 : recI;
 
   /* The badge cycles the set type; the row body still opens inline edit. */
   const rows = ex.sets.map((s, i) => {
     if (ui.editSet && ui.editSet.exId === ex.id && ui.editSet.i === i) return setEditRow(s, i);
     const ty = SET_TYPES.includes(s.t) ? s.t : 'working';
     return `
-    <div class="set-row${ui.justLogged === ex.id + ':' + i ? ' new' : ''}${ty === 'warmup' ? ' warmup' : ''}">
+    <div class="set-row${ui.justLogged === ex.id + ':' + i ? ' new' : ''}${ty === 'warmup' ? ' warmup' : ''}${i === recShow || ui.markRow === ex.id + ':' + i ? ' rec' : ''}">
       <button class="set-i st-${ty}" data-action="cycle-set-type" data-i="${i}"
               aria-label="Set ${i + 1} type: ${ty === 'working' ? 'working' : ty === 'warmup' ? 'warm-up' : ty === 'drop' ? 'drop set' : 'to failure'}. Tap to change">${SET_GLYPH[ty] || i + 1}</button>
       <button class="set-main" data-action="edit-set" data-i="${i}" aria-label="Edit set ${i + 1}">
-        <span class="set-v">${dispW(s.w)} ${unit()} <span class="x">×</span> ${s.r}</span>
+        <span class="set-v">${dispW(s.w)}<span class="u"> ${unit()}</span> <span class="x">×</span> ${s.r}</span>${ui.markRow === ex.id + ':' + i ? '<span class="rec-tag">' + (ui.markFirst ? 'First record' : 'Record') + '</span>' : i === recShow ? '<span class="rec-tag">Record</span>' : ''}
       </button>
       <button class="set-del" data-action="del-set" data-i="${i}" aria-label="Delete set ${i + 1}">${I.x}</button>
     </div>`;
   }).join('');
 
   return `
-  <div class="card ex-card" data-ex="${ex.id}">
+  <div class="card ex-card open" data-ex="${ex.id}">
     <div class="ex-head">
       <div>
         <button class="ex-name" data-action="open-ex" data-name="${esc(ex.name)}" aria-label="History for ${esc(ex.name)}">${esc(ex.name)}<span class="chev">&rsaquo;</span></button>
@@ -2248,7 +2532,7 @@ function exerciseCard(ex, date, typeHint) {
       <button class="ex-del" data-action="del-exercise" aria-label="Remove ${esc(ex.name)}">${I.x}</button>
     </div>
     <div class="sets">${rows || '<div class="hint pad">No sets yet. First one below.</div>'}</div>
-    ${typeHint ? '<div class="hint" style="padding:6px 2px 0;font-size:11px">Tap a set badge to mark warm-up (W), drop (D) or failure (+). Warm-ups stay out of PRs and volume.</div>' : ''}
+    ${typeHint ? '<div class="hint" style="padding:8px 2px 0;font-size:12px">Tap a set number to mark it warm-up, drop or failure.</div>' : ''}
     <div class="log-grid">
       <div>
         <div class="slab slab-row">Weight · ${unit()}
@@ -2270,7 +2554,7 @@ function exerciseCard(ex, date, typeHint) {
       </div>
     </div>
     <div class="btn-row">
-      <button class="btn ghost sm" data-action="repeat-set" style="height:54px">Repeat last</button>
+      <button class="btn ghost" data-action="repeat-set">Repeat last</button>
       <button class="btn primary" data-action="log-set">Log set</button>
     </div>
   </div>`;
@@ -2366,15 +2650,15 @@ function renderCalendar() {
       <div class="cal-title">${MONTHS_FULL[m]} ${y}</div>
       <button class="cal-arrow" data-action="cal-shift" data-d="1" aria-label="Next month">${I.right}</button>
     </div>
-    <div class="card">
+    <div class="cal-box">
       <div class="cal-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
       <div class="cal-grid">${cells}</div>
     </div>
-    <div class="stat-grid" style="margin-top:10px">
+    <div class="stat-grid${monthSessions ? '' : ' zero'}" style="margin-top:10px">
       <div class="card"><div class="stat-num">${monthSessions}</div><div class="stat-lab">${word(monthSessions, 'Session')}</div></div>
       <div class="card"><div class="stat-num">${fmtInt(toDisp(monthVol))}</div><div class="stat-lab">${unit()} volume</div></div>
     </div>
-    <div class="hint" style="margin-top:12px;text-align:center">Tap a lit day to open that session.</div>`;
+    <div class="hint" style="margin-top:14px">${monthSessions ? 'Tap a lit day to open that session.' : 'No sessions this month. Tap any day to log one.'}</div>`;
 }
 
 /* Shared exercise chart card (Progress + history drill-in): a top-set /
@@ -2411,7 +2695,17 @@ function renderProgress() {
   let html = `<div class="eyebrow" style="margin-top:26px">Progress</div>`;
 
   if (!names.length) {
-    html += `<div class="card"><div class="hint">Charts show up once you've logged sets. Go lift something.</div></div>`;
+    html += `<div class="empty">
+      <svg class="empty-art" viewBox="0 0 320 150" aria-hidden="true">
+        <g stroke="rgba(242,239,230,.1)" stroke-width="1"><path d="M28 20H308M28 62H308M28 104H308"/></g>
+        <path d="M28 12V128H308" fill="none" stroke="rgba(242,239,230,.3)" stroke-width="1.2"/>
+        <path d="M52 104L120 86L188 74L256 46" fill="none" stroke="rgba(242,239,230,.22)" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="round"/>
+        <circle cx="52" cy="104" r="5.5" fill="#0a0a0b" stroke="#cdff00" stroke-width="2"/>
+      </svg>
+      <div class="empty-title">Your first set draws the first point.</div>
+      <div class="hint">Each lift gets its own chart: top set, estimated 1RM, weekly volume and sessions.</div>
+      <button class="btn ghost" style="margin-top:20px" data-action="nav" data-view="today">Go to today</button>
+    </div>`;
     $('#view-progress').innerHTML = html;
     return;
   }
@@ -2484,31 +2778,30 @@ function renderProgress() {
 function renderRecords() {
   const tot = lifetimeTotals(state);
   let html = `
-    <div class="eyebrow" style="margin-top:26px">Lifetime</div>
-    <div class="trio">
+    <div class="eyebrow${tot.sets ? '' : ' zero'}" style="margin-top:26px">Lifetime</div>
+    <div class="trio${tot.sets ? '' : ' zero'}">
       <div class="card"><div class="stat-num">${tot.workouts}</div><div class="stat-lab">${word(tot.workouts, 'Workout')}</div></div>
       <div class="card"><div class="stat-num">${fmtInt(tot.sets)}</div><div class="stat-lab">${word(tot.sets, 'Set')}</div></div>
       <div class="card"><div class="stat-num">${trimNum(Math.round(tot.tonnes * 10) / 10)}</div><div class="stat-lab">${word(Math.round(tot.tonnes * 10) / 10, 'Tonne')}</div></div>
     </div>
-    <div class="card">
-      <div class="slab">Milestones</div>
-      <div class="badges">
-        ${MILESTONES.map(d => `
-          <div class="badge${milestoneHit(d, tot) ? ' on' : ''}" role="img"
-               aria-label="${d.lab}${milestoneHit(d, tot) ? ', unlocked' : ', locked'}">
-            <b>${d.b}</b><span>${d.t}</span>
-          </div>`).join('')}
-      </div>
-    </div>
+    ${tot.sets ? `<div class="ms">${['workouts', 'sets', 'tonnes'].map(t => milestoneTrack(t, tot)).join('')}</div>` : ''}
 
-    <div class="eyebrow">Personal records</div>`;
+    <div class="eyebrow"${tot.sets ? '' : ' style="margin-top:26px"'}>Personal records</div>`;
 
   const withPRs = knownExercises()
     .map(n => ({ name: n, pr: prInfo(n) }))
     .filter(x => x.pr);
 
   if (!withPRs.length) {
-    html += `<div class="card"><div class="hint">No records yet. Every set you log is a shot at outlifting your past self — the first PR lands here.</div></div>`;
+    html += `<div class="empty">
+      <svg class="empty-art" viewBox="0 0 320 150" aria-hidden="true">
+        <circle cx="160" cy="75" r="62" fill="none" stroke="rgba(242,239,230,.28)" stroke-width="1.2" stroke-dasharray="3 6"/>
+        <circle cx="160" cy="75" r="36" fill="none" stroke="rgba(242,239,230,.14)" stroke-width="1"/>
+        <circle cx="160" cy="75" r="9" fill="none" stroke="#cdff00" stroke-width="2"/>
+      </svg>
+      <div class="empty-title">No records yet.</div>
+      <div class="hint">Your heaviest set on every lift is kept here, with the date and what it beat.</div>
+    </div>`;
     $('#view-records').innerHTML = html;
     return;
   }
@@ -2819,9 +3112,22 @@ function openExHistory(name) {
 function openSheet(inner) {
   $('#sheet-root').innerHTML =
     `<div class="sheet-backdrop" data-action="close-sheet"></div>
-     <div class="sheet"><div class="grabber"></div>${inner}</div>`;
+     <div class="sheet"><div class="grab-zone"><div class="grabber"></div></div>${inner}</div>`;
 }
-function closeSheet() { $('#sheet-root').innerHTML = ''; ui.tplDraft = null; pendingImport = null; }
+function closeSheet() {
+  const root = $('#sheet-root'), out = $('#sheet-out');
+  ui.tplDraft = null; pendingImport = null;
+  const sh = $('.sheet', root), bd = $('.sheet-backdrop', root);
+  if (!sh || !out || reducedMotion.matches) { root.innerHTML = ''; return; }
+  /* the sheet leaves on its own layer, so the next sheet can open at once */
+  out.innerHTML = ''; if (bd) out.appendChild(bd); out.appendChild(sh); root.innerHTML = '';
+  [bd, sh].forEach(n => { if (!n) return; n.style.pointerEvents = 'none'; n.removeAttribute('data-action'); });
+  sh.querySelectorAll('[data-action],[id]').forEach(n => { n.removeAttribute('data-action'); n.removeAttribute('id'); });
+  sh.style.animation = 'none'; sh.style.transition = 'transform .2s cubic-bezier(.32,.72,0,1)';
+  if (bd) { bd.style.animation = 'none'; bd.style.transition = 'opacity .2s ease'; }
+  requestAnimationFrame(() => { sh.style.transform = 'translateY(105%)'; if (bd) bd.style.opacity = '0'; });
+  setTimeout(() => { if (sh.parentNode === out) out.innerHTML = ''; }, 230);
+}
 
 /* Add-exercise sheet for the current session. Chips add instantly. */
 function openAddExercise() {
@@ -2845,7 +3151,9 @@ function addExerciseToSession(name) {
     toast('Already in this session');
     return false;
   }
-  w.exercises.push({ id: uid(), name, sets: [] });
+  const nid = uid();
+  w.exercises.push({ id: nid, name, sets: [] });
+  ui.openEx = nid;
   save();
   return true;
 }
@@ -3023,6 +3331,187 @@ function applyImport() {
   toast('Backup imported');
 }
 
+/* ---------------- live session clock ---------------- */
+const clock = ms => {
+  const s = Math.max(0, Math.floor(ms / 1000)), m = Math.floor(s / 60);
+  return (m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0');
+};
+setInterval(() => {
+  const el = document.getElementById('live-clock');
+  if (el) el.textContent = clock(Date.now() - Number(el.dataset.t0));
+}, 1000);
+
+/* ================================================================
+   The plate — the one signature moment.
+   A record (a weight that beats every earlier workout), or the very
+   first set in an empty app, is stamped on a
+   lime bumper plate. It drops, rattles to rest the way a real plate
+   does, then shrinks into the set row that earned it.
+   About 1.2 s, transform/opacity only, never blocks a tap: touching
+   anything ends it at once. Under reduced motion it doesn't run; the
+   row marker and the toast carry the news.
+   ================================================================ */
+let plateRun = null;
+function plateSVG(o) {
+  const big = esc(String(o.big)) + ' ' + esc(o.unit.toUpperCase());
+  const name = esc(o.name.toUpperCase());
+  const low = (o.first ? 'FIRST RECORD' : 'NEW RECORD') + ' · ' + o.reps + (o.reps === 1 ? ' REP' : ' REPS');
+  const fs = big.length > 8 ? 26 : big.length > 6 ? 31 : 36;
+  return `<svg viewBox="0 0 260 260" aria-hidden="true">
+    <defs>
+      <path id="pl-top" d="M 36 130 A 94 94 0 0 1 224 130"/>
+      <path id="pl-low" d="M 15 130 A 115 115 0 0 0 245 130"/>
+      <path id="pl-hub" d="M 85 130 A 45 45 0 0 1 175 130"/>
+    </defs>
+    <circle cx="130" cy="130" r="129" fill="#cdff00"/>
+    <circle cx="130" cy="130" r="123.5" fill="none" stroke="rgba(13,14,2,.28)" stroke-width="1.5"/>
+    <circle cx="130" cy="130" r="80" fill="none" stroke="rgba(13,14,2,.28)" stroke-width="1.5"/>
+    <text font-family="'Archivo Black',Inter,sans-serif" font-size="${fs}" fill="#0d0e02" letter-spacing="1"><textPath href="#pl-top" startOffset="50%" text-anchor="middle">${big}</textPath></text>
+    <text font-family="Inter,sans-serif" font-weight="800" font-size="12.5" fill="#0d0e02" letter-spacing="2.6"><textPath href="#pl-low" startOffset="50%" text-anchor="middle">${low}</textPath></text>
+    <circle cx="130" cy="130" r="72" fill="#151517"/>
+    <circle cx="130" cy="130" r="71" fill="none" stroke="rgba(242,239,230,.22)" stroke-width="1"/>
+    <circle cx="130" cy="130" r="58" fill="none" stroke="rgba(242,239,230,.09)" stroke-width="1"/>
+    <text font-family="Inter,sans-serif" font-weight="700" font-size="${name.length > 24 ? 6.4 : 7.6}" fill="#f2efe6" letter-spacing="1.4"><textPath href="#pl-hub" startOffset="50%" text-anchor="middle">${name}</textPath></text>
+    <circle cx="130" cy="130" r="27" fill="#232326"/>
+    <circle cx="130" cy="130" r="27" fill="none" stroke="rgba(242,239,230,.3)" stroke-width="1.2"/>
+    <circle cx="130" cy="130" r="17" fill="#0a0a0b"/>
+    <text x="130" y="176" text-anchor="middle" font-family="'Archivo Black',Inter,sans-serif" font-size="8.5" fill="rgba(242,239,230,.55)" letter-spacing="3">PRAZE</text>
+  </svg>`;
+}
+function plateMoment(o) {
+  buzz(o.first ? [40, 60, 90] : [60, 50, 60, 50, 120]);
+  const row = $('#view-today .set-row.rec');
+  if (plateRun) plateRun.end();
+  if (reducedMotion.matches || !row || !document.body.animate) return false;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'plate-moment';
+  wrap.innerHTML = `<div class="plate-dim"></div><div class="plate-pos"><div class="plate-fall"><div class="plate-tilt">${plateSVG(o)}</div></div><div class="chalk"></div></div>`;
+  document.body.appendChild(wrap);
+  const pos = $('.plate-pos', wrap), fall = $('.plate-fall', wrap), tilt = $('.plate-tilt', wrap), dim = $('.plate-dim', wrap), chalk = $('.chalk', wrap);
+  const anims = [], timers = [];
+  const main = $('main');
+  let done = false;
+
+  const end = () => {
+    if (done) return; done = true;
+    timers.forEach(clearTimeout); anims.forEach(x => { try { x.cancel(); } catch (e) {} });
+    wrap.remove(); document.removeEventListener('pointerdown', end, true);
+    const r = $('#view-today .set-row.rec');
+    if (r) { r.classList.add('landed'); setTimeout(() => r.classList.remove('landed'), 400); }
+    if (plateRun && plateRun.end === end) plateRun = null;
+  };
+  plateRun = { end };
+  document.addEventListener('pointerdown', end, true);   // any touch skips it, and the touch still lands
+
+  // 1. drop: accelerates like a falling thing, 230 ms
+  anims.push(dim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, fill: 'forwards' }));
+  anims.push(fall.animate(
+    [{ transform: 'translate3d(0,-78vh,0) scale(1.06)' }, { transform: 'translate3d(0,0,0) scale(1)' }],
+    { duration: 230, easing: 'cubic-bezier(.55,0,1,.72)', fill: 'forwards' }));
+
+  // 2. impact at 230 ms: the page takes the hit, chalk comes off the floor
+  timers.push(setTimeout(() => {
+    if (main) anims.push(main.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(5px)', offset: .3 }, { transform: 'translateY(0)' }], { duration: 180, easing: 'cubic-bezier(.23,1,.32,1)' }));
+    for (let i = 0; i < 12; i++) {
+      const d = document.createElement('i'); chalk.appendChild(d);
+      const side = i % 2 ? 1 : -1, dx = side * (60 + Math.random() * 110), dy = -(8 + Math.random() * 46);
+      d.style.left = (130 + side * (40 + Math.random() * 70)) + 'px';
+      const s = 3 + Math.random() * 5; d.style.width = d.style.height = s + 'px';
+      anims.push(d.animate([{ transform: 'translate3d(0,0,0)', opacity: .7 }, { transform: `translate3d(${dx}px,${dy}px,0)`, opacity: 0 }],
+        { duration: 380 + Math.random() * 160, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' }));
+    }
+  }, 230));
+
+  // 3. rattle to rest, 230 → 900 ms: the tilt dies away while the wobble speeds up, like a dropped plate
+  const frames = [], N = 34;
+  for (let k = 0; k <= N; k++) {
+    const p = k / N, amp = 38 * Math.pow(1 - p, 1.9), th = Math.PI * 2 * (1.3 * p + 2.9 * p * p);
+    frames.push({ transform: `perspective(560px) rotateX(${(amp * Math.cos(th)).toFixed(2)}deg) rotateY(${(amp * Math.sin(th)).toFixed(2)}deg)`, offset: p });
+  }
+  anims.push(tilt.animate(frames, { duration: 670, delay: 230, easing: 'linear', fill: 'both' }));
+
+  // 4. home: into the row that earned it, 950 → 1210 ms
+  timers.push(setTimeout(() => {
+    const b = $('#view-today .set-row.rec .set-i'), pr = pos.getBoundingClientRect();
+    if (!b) { end(); return; }
+    const br = b.getBoundingClientRect();
+    const dx = br.left + br.width / 2 - (pr.left + pr.width / 2), dy = br.top + br.height / 2 - (pr.top + pr.height / 2);
+    anims.push(dim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }));
+    anims.push(pos.animate(
+      [{ transform: 'translate3d(0,0,0) scale(1)', opacity: 1 }, { transform: `translate3d(${dx}px,${dy}px,0) scale(.11)`, opacity: 1, offset: .82 }, { transform: `translate3d(${dx}px,${dy}px,0) scale(.1)`, opacity: 0 }],
+      { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' }));
+    timers.push(setTimeout(end, 265));
+  }, 950));
+  return true;
+}
+
+/* One step of a − / + button. The number nudges in the direction it moved,
+   so a tap is felt even when the value is the same width. */
+function stepInput(btn) {
+  const input = $('input.num', btn.closest('.step-row'));
+  if (!input) return;
+  const delta = Number(btn.dataset.d);
+  const cur = parseFloat(input.value) || 0;
+  input.value = trimNum(Math.max(0, cur + delta));
+  input.classList.remove('tick-up', 'tick-dn'); void input.offsetWidth;
+  input.classList.add(delta > 0 ? 'tick-up' : 'tick-dn');
+}
+/* Hold − or + and it keeps stepping, so 0 to a working weight is one press. */
+(function holdToStep() {
+  let wait = 0, rep = 0, held = false;
+  const stop = () => { clearTimeout(wait); clearInterval(rep); wait = rep = 0; };
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest && e.target.closest('[data-action="step"]');
+    stop(); held = false;
+    if (!b) return;
+    wait = setTimeout(() => {
+      held = true;
+      rep = setInterval(() => { if (!b.isConnected) return stop(); stepInput(b); buzz(4); }, 75);
+    }, 380);
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'blur']) addEventListener(ev, stop, true);
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('[data-action="step"]')) e.preventDefault(); });
+  /* the tap that ends a hold is not one more step */
+  document.addEventListener('click', e => {
+    if (held && e.target.closest && e.target.closest('[data-action="step"]')) { held = false; e.stopPropagation(); e.preventDefault(); }
+  }, true);
+})();
+
+/* ---------------- sheets you can drag ----------------
+   The handle follows the finger 1:1; pulling up is damped. Let go past a
+   quarter of the height, or with a flick, and it closes; otherwise it
+   springs back. */
+(function sheetDrag() {
+  const root = document.getElementById('sheet-root');
+  let g = null;
+  root.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.grab-zone')) return;
+    const sh = e.target.closest('.sheet'); if (!sh) return;
+    g = { sh, bd: $('.sheet-backdrop', root), y0: e.clientY, h: sh.getBoundingClientRect().height, y: 0, v: 0, ly: e.clientY, lt: performance.now(), id: e.pointerId };
+    try { e.target.closest('.grab-zone').setPointerCapture(e.pointerId); } catch (err) {}
+    sh.style.animation = 'none'; sh.style.transition = 'none';
+    if (g.bd) { g.bd.style.animation = 'none'; g.bd.style.transition = 'none'; }
+  });
+  root.addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return;
+    const dy = e.clientY - g.y0, now = performance.now();
+    g.y = dy > 0 ? dy : dy * 0.12;
+    if (now > g.lt) g.v = (e.clientY - g.ly) / (now - g.lt);
+    g.ly = e.clientY; g.lt = now;
+    g.sh.style.transform = `translateY(${g.y}px)`;
+    if (g.bd) g.bd.style.opacity = String(1 - Math.max(0, g.y) / g.h * 0.85);
+  });
+  const up = e => {
+    if (!g || e.pointerId !== g.id) return;
+    const s = g; g = null;
+    if (s.y > s.h * 0.25 || (s.v > 0.5 && s.y > 12)) { closeSheet(); return; }
+    s.sh.style.transition = 'transform .24s cubic-bezier(.32,.72,0,1)'; s.sh.style.transform = '';
+    if (s.bd) { s.bd.style.transition = 'opacity .24s ease'; s.bd.style.opacity = ''; }
+  };
+  root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
+})();
+
 /* ---------------- one delegated click handler ---------------- */
 document.addEventListener('click', e => {
   if (!state) return;   // boot() hasn't finished loading yet
@@ -3044,6 +3533,12 @@ document.addEventListener('click', e => {
     case 'drill-back': setView(ui.exBack || 'today'); break;
     case 'open-templates': showView('templates'); break;
     case 'open-journey': showView('journey'); break;
+    case 'focus-ex': {
+      ui.openEx = t.dataset.ex; ui.editSet = null; renderToday();
+      const oc = $('#view-today .ex-card.open');
+      if (oc) oc.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      break;
+    }
 
     /* ---- session date ---- */
     case 'date-shift': {
@@ -3058,11 +3553,7 @@ document.addEventListener('click', e => {
 
     /* ---- steppers (shared by weight, reps, bodyweight, set editor) ---- */
     case 'step': {
-      const input = $('input.num', t.closest('.step-row'));
-      if (!input) break;
-      const delta = Number(t.dataset.d);
-      const cur = parseFloat(input.value) || 0;
-      input.value = trimNum(Math.max(0, cur + delta));
+      stepInput(t);
       break;
     }
 
@@ -3073,18 +3564,28 @@ document.addEventListener('click', e => {
       const reps = Math.round(parseFloat($('.num.r', card).value) || 0);
       if (reps < 1) { toast('Reps first'); break; }
       const prior = maxWeightEver(ex.name);        // PR bar, measured before the push
+      const hadAny = state.workouts.some(x => x.exercises.some(y => y.sets.some(s => s.w > 0)));
       if (!w.startedAt && ui.sessionDate === todayStr()) w.startedAt = Date.now();
       w.endedAt = null;                            // logging into a finished session reopens it
       ex.sets.push({ w: wt, r: reps, t: 'working' });
       ui.justLogged = ex.id + ':' + (ex.sets.length - 1);
       ui.editSet = null;
+      ui.openEx = ex.id;
+      /* a record beats an earlier workout. Adding weight set by set on a lift
+         you've never logged before is a ramp, not a string of records. */
+      const isPR = wt > prior && maxWeightBefore(ex.name, ui.sessionDate) > 0;
+      const isFirst = !hadAny && wt > 0;           // the very first set in an empty app
+      ui.markRow = (isPR || isFirst) ? ui.justLogged : null;
+      ui.markFirst = isFirst && !isPR;
       save();
       renderToday();
-      if (prior > 0 && wt > prior) {
-        buzz([60, 50, 60, 50, 120]);
-        toast('NEW PR — ' + dispW(wt) + ' ' + unit() + ' × ' + reps + ' · was ' + dispW(prior) + ' ' + unit());
+      if (isPR || isFirst) {
+        /* the plate says it; the toast is only the fallback when motion is off */
+        if (!plateMoment({ big: dispW(wt), unit: unit(), reps, name: ex.name, first: !isPR }))
+          toast(isPR ? 'New record · ' + dispW(wt) + ' ' + unit() + ' × ' + reps + ' · was ' + dispW(prior) + ' ' + unit()
+                     : 'First record · ' + dispW(wt) + ' ' + unit() + ' × ' + reps);
       } else {
-        toast('Set ' + ex.sets.length + ' · ' + dispW(wt) + ' ' + unit() + ' × ' + reps);
+        buzz(14);
       }
       checkMilestones();
       showRestOffer(ex.name);
@@ -3099,9 +3600,11 @@ document.addEventListener('click', e => {
       ex.sets.push({ w: lastSet.w, r: lastSet.r, t: 'working' });
       ui.justLogged = ex.id + ':' + (ex.sets.length - 1);
       ui.editSet = null;
+      ui.openEx = ex.id;
+      ui.markRow = null;
       save();
       renderToday();
-      toast('Repeated · ' + dispW(lastSet.w) + ' ' + unit() + ' × ' + lastSet.r);
+      buzz(14);
       checkMilestones();
       showRestOffer(ex.name);
       break;
@@ -3134,10 +3637,11 @@ document.addEventListener('click', e => {
       ensureAudio();       // inside the tap, so the finish chime is allowed
       checkMilestones();
       ui.celebrate = w.id;
+      ui.openEx = null;
       renderToday();
+      scrollTo(0, 0);     // the summary is the top of Today now
       if (!reducedMotion.matches && state.settings.restSound) beep();   // reuse the rest-timer chime
       runCelebration(w);
-      toast('Workout logged. Built, not born.');
       break;
     }
 
@@ -3225,9 +3729,10 @@ document.addEventListener('click', e => {
         if (!have.has(name.toLowerCase().trim()))
           session.exercises.push({ id: uid(), name, sets: [] });
       tpl.lastUsed = ui.sessionDate;
+      ui.openEx = null;
       save();
       setView('today');
-      toast('Loaded ' + tpl.name);
+      scrollTo(0, 0);        // the session is the top of Today now
       break;
     }
     case 'new-template': openTplEditor({ name: '', exercises: [] }); break;
