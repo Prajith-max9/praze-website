@@ -947,7 +947,7 @@ html.oled .tabbar{background:#000}
    calls save() then re-renders the current view. No framework.
    ================================================================ */
 
-const APP_VERSION = '4.0.1';
+const APP_VERSION = '4.0.2';
 const LS_KEY   = 'praze.v1';     // legacy localStorage blob (migrated on first run)
 const DB_NAME  = 'praze';
 const DB_STORE = 'kv';
@@ -2491,8 +2491,9 @@ function exerciseCard(ex, date, typeHint, open) {
   if (open === false) {
     const n = ex.sets.length;
     const top = n ? ex.sets.reduce((m, s) => s.w > m.w ? s : m, ex.sets[0]) : null;
+    const lastWork = prev ? prev.sets.find(x => !isWarmup(x)) || prev.sets[0] : null;   // a warm-up isn't what you lifted
     const meta = n ? plural(n, 'set') + ' · top ' + dispW(top.w) + ' × ' + top.r
-               : prev ? 'last ' + dispW(prev.sets[0].w) + ' × ' + prev.sets[0].r : '';
+               : lastWork ? 'last ' + dispW(lastWork.w) + ' × ' + lastWork.r : '';
     return `
   <button class="ex-row${n ? ' has' : ''}" data-action="focus-ex" data-ex="${ex.id}" aria-label="Open ${esc(ex.name)}">
     <span class="ex-row-name">${esc(ex.name)}</span>
